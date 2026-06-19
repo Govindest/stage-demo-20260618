@@ -1,5 +1,14 @@
+import { normalizeTask, statusLabel } from "./task-model.js";
+
+function statusPrefix(status) {
+  if (status === "done") return "[x]";
+  if (status === "doing") return "[~]";
+  return "[ ]";
+}
+
 export function formatTask(task) {
-  return `- ${task.title}`;
+  const normalizedTask = normalizeTask(task);
+  return `${statusPrefix(normalizedTask.status)} ${normalizedTask.title} (${statusLabel(normalizedTask.status)})`;
 }
 
 export function listTasks(tasks) {
